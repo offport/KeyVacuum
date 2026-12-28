@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" width="1100" height="500" role="img" aria-label="KeyVacuum architecture: a Windows client posts batched keystroke and clipboard events over HTTP to a Python listener, which reassembles them and streams them to a browser over the same port.">
+  <title>How KeyVacuum works</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#79c0ff"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#39c5cf"/>
+    </marker>
+    <style>
+      .t    { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+      .name { font-size: 19px; font-weight: 700; fill: #d7dee7; }
+      .sub  { font-size: 12.5px; fill: #5b6b7a; }
+      .item { font-size: 13px; fill: #aeb9c4; }
+      .lbl  { font-size: 13.5px; font-weight: 700; fill: #79c0ff; }
+      .lbl2 { font-size: 13.5px; font-weight: 700; fill: #39c5cf; }
+      .note { font-size: 12px; fill: #5b6b7a; }
+      .port { font-size: 14px; font-weight: 700; fill: #7ee787; }
+      .card { fill: #0f151d; stroke: #1e2a36; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1100" height="500" rx="14" fill="#0b0f14"/>
+
+  <!-- ============ CLIENT ============ -->
+  <rect class="card" x="40" y="120" width="250" height="250" rx="12"/>
+  <text class="t sub" x="60" y="146">CLIENT</text>
+
+  <!-- desktop monitor icon -->
+  <g stroke="#79c0ff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="128" y="162" width="74" height="52" rx="4"/>
+    <path d="M165 214 L165 228"/>
+    <path d="M146 228 L184 228"/>
+  </g>
+  <rect x="136" y="170" width="58" height="30" rx="2" fill="#13263b"/>
+
+  <text class="t name" x="165" y="262" text-anchor="middle">capture.ps1</text>
+  <text class="t sub"  x="165" y="281" text-anchor="middle">Windows · PowerShell</text>
+
+  <!-- keyboard icon + label -->
+  <g stroke="#7ee787" stroke-width="1.6" fill="none">
+    <rect x="62" y="303" width="26" height="17" rx="3"/>
+  </g>
+  <g fill="#7ee787">
+    <rect x="66" y="307" width="3.5" height="3.5" rx="1"/><rect x="73" y="307" width="3.5" height="3.5" rx="1"/>
+    <rect x="80" y="307" width="3.5" height="3.5" rx="1"/><rect x="66" y="313" width="3.5" height="3.5" rx="1"/>
+    <rect x="73" y="313" width="10.5" height="3.5" rx="1"/>
+  </g>
+  <text class="t item" x="98" y="316">every keystroke</text>
+
+  <!-- clipboard icon + label -->
+  <g stroke="#39c5cf" stroke-width="1.6" fill="none" stroke-linejoin="round">
+    <rect x="65" y="333" width="20" height="25" rx="3"/>
+    <rect x="71" y="329" width="8" height="7" rx="2" fill="#0b0f14"/>
+    <path d="M70 344 L80 344 M70 350 L78 350"/>
+  </g>
+  <text class="t item" x="98" y="350">clipboard changes</text>
+
+  <!-- ============ ARROW 1 ============ -->
+  <line x1="298" y1="235" x2="417" y2="235" stroke="#79c0ff" stroke-width="2.4" marker-end="url(#arrow)"/>
+  <text class="t lbl"  x="357" y="212" text-anchor="middle">POST /ingest</text>
+  <text class="t note" x="357" y="259" text-anchor="middle">batched JSON</text>
+  <text class="t note" x="357" y="275" text-anchor="middle">keep-alive</text>
+
+  <!-- ============ SERVER ============ -->
+  <rect class="card" x="425" y="120" width="250" height="250" rx="12"/>
+  <text class="t sub" x="445" y="146">SERVER  (listener)</text>
+
+  <!-- server rack icon -->
+  <g stroke="#7ee787" stroke-width="2.2" fill="none" stroke-linecap="round">
+    <rect x="513" y="160" width="74" height="21" rx="4"/>
+    <rect x="513" y="186" width="74" height="21" rx="4"/>
+    <rect x="513" y="212" width="74" height="21" rx="4"/>
+  </g>
+  <g fill="#7ee787">
+    <circle cx="524" cy="170.5" r="3"/><circle cx="524" cy="196.5" r="3"/><circle cx="524" cy="222.5" r="3"/>
+  </g>
+  <g stroke="#2c3e50" stroke-width="2" stroke-linecap="round">
+    <path d="M537 170.5 L577 170.5"/><path d="M537 196.5 L577 196.5"/><path d="M537 222.5 L577 222.5"/>
+  </g>
+
+  <text class="t name" x="550" y="262" text-anchor="middle">listener.py</text>
+  <text class="t sub"  x="550" y="281" text-anchor="middle">any OS · stdlib only</text>
+
+  <text class="t item" x="447" y="312">· reassembles typed lines</text>
+  <text class="t item" x="447" y="333">· detects shortcuts</text>
+  <text class="t item" x="447" y="354">· prints to its console</text>
+
+  <!-- ============ ARROW 2 ============ -->
+  <line x1="683" y1="235" x2="802" y2="235" stroke="#39c5cf" stroke-width="2.4" marker-end="url(#arrowCyan)"/>
+  <text class="t lbl2" x="742" y="212" text-anchor="middle">GET /events</text>
+  <text class="t note" x="742" y="259" text-anchor="middle">server-sent</text>
+  <text class="t note" x="742" y="275" text-anchor="middle">events</text>
+
+  <!-- ============ BROWSER ============ -->
+  <rect class="card" x="810" y="120" width="250" height="250" rx="12"/>
+  <text class="t sub" x="830" y="146">VIEWER</text>
+
+  <!-- browser window icon -->
+  <g stroke="#d2a8ff" stroke-width="2.2" fill="none" stroke-linejoin="round">
+    <rect x="898" y="162" width="74" height="56" rx="4"/>
+    <path d="M898 178 L972 178"/>
+  </g>
+  <g fill="#d2a8ff">
+    <circle cx="906" cy="170" r="2.4"/><circle cx="914" cy="170" r="2.4"/><circle cx="922" cy="170" r="2.4"/>
+  </g>
+  <g fill="#1e2a36">
+    <rect x="906" y="186" width="58" height="5" rx="2.5"/>
+    <rect x="906" y="196" width="44" height="5" rx="2.5"/>
+    <rect x="906" y="206" width="52" height="5" rx="2.5"/>
+  </g>
+
+  <text class="t name" x="935" y="262" text-anchor="middle">live view</text>
+  <text class="t sub"  x="935" y="281" text-anchor="middle">any browser</text>
+
+  <text class="t item" x="832" y="312">· filters and search</text>
+  <text class="t item" x="832" y="333">· replays last 500</text>
+  <text class="t item" x="832" y="354">· updates as you type</text>
+
+  <!-- ============ ONE PORT BRACE ============ -->
+  <path d="M165 392 Q165 404 177 404 L538 404 Q550 404 550 416 Q550 404 562 404 L923 404 Q935 404 935 392"
+        fill="none" stroke="#243344" stroke-width="1.8"/>
+  <text class="t port" x="550" y="442" text-anchor="middle">all of it on one HTTP port — 8030 by default</text>
+  <text class="t note" x="550" y="462" text-anchor="middle">POST in, page and stream out — nothing else to open</text>
+
+  <text class="t sub" x="550" y="70" text-anchor="middle" style="font-size:20px; font-weight:700; fill:#d7dee7;">How KeyVacuum works</text>
+  <text class="t note" x="550" y="92" text-anchor="middle">keystrokes and clipboard in on the left, readable text out on the right</text>
+</svg>
